@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolShare — Temukan tools terbaik</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#26334d;--text:#eef3ff;--muted:#91a0bb;--accent:#8b7cff;--accent2:#5ce1c0;--danger:#ff7185;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#31265f66,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 24px}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;background:#0b1020df;backdrop-filter:blur(16px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#5bcbff);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 7px 24px #8b7cff55}
+.navright{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:11px;font-weight:650;transition:.2s transform,.2s background,.2s border-color}.btn:hover{transform:translateY(-2px);border-color:#7468d9;background:#202b46}.btn.primary{background:linear-gradient(135deg,#8979ff,#6c5be7);border:0;box-shadow:0 8px 24px #7765ef35}.btn.primary:hover{filter:brightness(1.1)}.btn.small{padding:7px 11px;font-size:13px}.hero{padding:68px 0 34px;text-align:center}.eyebrow{color:var(--accent2);font-weight:750;letter-spacing:1.8px;font-size:11px;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-2.8px;margin:15px 0}.gradient{background:linear-gradient(90deg,#b6aaff,#68e5d0);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:16px;max-width:570px;margin:0 auto 25px}.searchbox{max-width:590px;margin:0 auto;position:relative}.searchbox input{width:100%;background:#141e32;border:1px solid #34415e;color:var(--text);padding:16px 18px 16px 48px;border-radius:15px;outline:none;transition:.2s}.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 4px #8b7cff20}.searchicon{position:absolute;left:17px;top:13px;color:var(--muted);font-size:20px}
+.stats{display:flex;justify-content:center;gap:34px;margin:27px 0 0;color:var(--muted);font-size:13px}.stats b{color:var(--text);font-size:15px;margin-right:4px}
+main{padding:20px 0 80px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0 22px}.toolbar h2{font-size:21px;margin:0;letter-spacing:-.5px}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);color:var(--muted);background:transparent;border-radius:99px;padding:7px 13px;font-size:12px;transition:.2s}.chip.active,.chip:hover{background:#8b7cff20;border-color:#8b7cff;color:#c5bcff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:linear-gradient(145deg,#172238,#111a2c);border:1px solid var(--line);border-radius:18px;padding:19px;min-height:210px;display:flex;flex-direction:column;transition:.24s transform,.24s border-color,.24s box-shadow;animation:rise .45s both}.card:hover{transform:translateY(-5px);border-color:#7165c9;box-shadow:var(--shadow)}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.cardtop{display:flex;justify-content:space-between;align-items:flex-start}.toolicon{width:43px;height:43px;border-radius:13px;background:#8b7cff20;display:grid;place-items:center;font-size:21px;border:1px solid #8b7cff30}.tag{font-size:11px;color:#a99fff;background:#8b7cff18;padding:5px 9px;border-radius:99px}.card h3{margin:16px 0 5px;font-size:17px}.card p{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.55;flex:1}.cardbottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.domain{font-size:11px;color:#71819f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.actions{display:flex;gap:7px}.iconbtn{border:1px solid var(--line);background:#1b2940;color:#dce5fa;border-radius:9px;padding:7px 9px;transition:.2s}.iconbtn:hover{background:#2a3b5a;transform:scale(1.05)}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}.skeleton{background:linear-gradient(90deg,#18243a 25%,#26344e 38%,#18243a 60%);background-size:400% 100%;animation:shine 1.3s ease infinite;border-radius:10px}@keyframes shine{0%{background-position:100% 0}100%{background-position:0 0}}.skcard{height:210px;padding:20px;border:1px solid var(--line);border-radius:18px}.skline{height:12px;margin-top:17px;width:65%}.skline.short{width:42%;margin-top:10px}.skblock{height:54px;width:54px}
+footer{border-top:1px solid #ffffff12;padding:25px 0;color:#71819f;font-size:12px;text-align:center}
+.modalback{position:fixed;inset:0;background:#050914c9;backdrop-filter:blur(7px);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex;animation:fade .18s}@keyframes fade{from{opacity:0}to{opacity:1}}.modal{width:min(480px,100%);background:#131e32;border:1px solid #34415e;border-radius:20px;padding:24px;box-shadow:var(--shadow);animation:pop .22s}@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}.modal h2{margin:0 0 5px}.modal .sub{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;color:#b4c0d6;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#0d1628;border:1px solid #34415e;border-radius:10px;padding:11px 12px;color:var(--text);outline:none}.field textarea{resize:vertical;min-height:82px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1a2940;border:1px solid #3b506e;color:var(--text);padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:50;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.adminhint{font-size:11px;color:#7788a6;margin-top:13px}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.wrap{padding:0 16px}header{height:66px}.brand{font-size:17px}.hero{padding:52px 0 25px}.hero h1{letter-spacing:-1.7px}.stats{gap:15px}.toolbar{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.navright .btn{padding:8px 10px;font-size:12px}.card{min-height:195px}}
+
+/* MANGA ART DIRECTION */
+:root{
+ --bg:#f5edda;--panel:#fffaf0;--panel2:#fff0c9;--line:#171717;
+ --text:#171717;--muted:#5f5a50;--accent:#e63935;--accent2:#176b55;
+ --danger:#d62828;--shadow:5px 5px 0 #171717;
+}
+body{
+ background-color:var(--bg);
+ background-image:radial-gradient(#17171718 1px,transparent 1px);
+ background-size:7px 7px;color:var(--text);
+ font-family:"Trebuchet MS",Arial,sans-serif;
+}
+header{background:#fffaf0ed;border-bottom:3px solid #171717;backdrop-filter:blur(10px)}
+.brand{font-family:Impact,"Arial Black",sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.logo{background:#e63935;border:3px solid #171717;border-radius:4px;box-shadow:3px 3px 0 #171717;color:#fff;transform:rotate(-5deg)}
+.btn{background:#fffaf0;color:#171717;border:2px solid #171717;border-radius:5px;box-shadow:3px 3px 0 #171717;font-weight:900;text-transform:uppercase;letter-spacing:.3px}
+.btn:hover{transform:translate(-2px,-2px);border-color:#171717;background:#ffe18a;box-shadow:5px 5px 0 #171717}
+.btn.primary{background:#e63935;color:#fff;border:2px solid #171717;box-shadow:3px 3px 0 #171717}
+.btn.primary:hover{filter:none;background:#c92525}
+.hero{position:relative;padding-top:74px}
+.eyebrow{display:inline-block;color:#171717;background:#ffe18a;border:2px solid #171717;padding:5px 12px;box-shadow:3px 3px 0 #171717;transform:rotate(-2deg);font-family:Impact,"Arial Black",sans-serif;letter-spacing:1.5px}
+.hero h1{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:1px;line-height:.98;color:#171717;text-shadow:3px 3px 0 #fffaf0,-1px -1px 0 #171717}
+.gradient{background:none;color:#e63935;-webkit-text-stroke:1px #171717;text-shadow:3px 3px 0 #ffe18a}
+.hero p{color:#514b42;font-weight:650}
+.searchbox input{background:#fffaf0;color:#171717;border:2px solid #171717;border-radius:5px;box-shadow:4px 4px 0 #171717}
+.searchbox input:focus{border-color:#e63935;box-shadow:4px 4px 0 #e63935}
+.searchicon{color:#171717}
+.stats{color:#5f5a50;font-weight:700}.stats b{color:#e63935;font-family:Impact,"Arial Black",sans-serif;font-size:18px}
+.toolbar h2{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.5px;font-size:24px}
+.chip{background:#fffaf0;border:2px solid #171717;border-radius:4px;color:#34302b;font-weight:900;text-transform:uppercase;box-shadow:2px 2px 0 #171717}
+.chip.active,.chip:hover{background:#ffe18a;border-color:#171717;color:#171717;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #171717}
+.card{position:relative;overflow:hidden;background:#fffaf0;border:2px solid #171717;border-radius:5px;box-shadow:4px 4px 0 #171717}
+.card:after{content:"";position:absolute;right:-18px;top:-18px;width:74px;height:74px;opacity:.13;background:radial-gradient(#171717 1px,transparent 1.5px);background-size:5px 5px;pointer-events:none}
+.card:hover{transform:translate(-3px,-3px) rotate(-.3deg);border-color:#171717;box-shadow:8px 8px 0 #171717}
+.toolicon{background:#ffe18a;border:2px solid #171717;border-radius:5px;box-shadow:2px 2px 0 #171717}
+.tag{background:#d9eee3;border:1.5px solid #171717;border-radius:3px;color:#15543f;font-weight:900;text-transform:uppercase}
+.card h3{font-family:Impact,"Arial Black",sans-serif;font-size:20px;letter-spacing:.3px;text-transform:uppercase}
+.card p{color:#5b554c;font-weight:550}
+.domain{color:#777064}
+.iconbtn{background:#fff0c9;color:#171717;border:2px solid #171717;border-radius:4px;box-shadow:2px 2px 0 #171717;font-weight:900}
+.iconbtn:hover{background:#ffe18a;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #171717}
+.empty{border:2px dashed #171717;border-radius:5px;background:#fffaf0;color:#625b50}
+footer{border-top:3px solid #171717;color:#5f5a50;font-weight:700}
+.modalback{background:#171717bb}
+.modal{background:#fffaf0;border:3px solid #171717;border-radius:5px;box-shadow:8px 8px 0 #171717}
+.modal h2{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;font-size:25px}
+.modal .sub{color:#625b50}
+.field span{color:#39342e;font-weight:900;text-transform:uppercase}
+.field input,.field textarea,.field select{background:#fff;color:#171717;border:2px solid #171717;border-radius:4px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#e63935;box-shadow:3px 3px 0 #e63935}
+.adminhint{color:#6d665b}
+.toast{background:#ffe18a;border:2px solid #171717;color:#171717;border-radius:4px;box-shadow:4px 4px 0 #171717;font-weight:900}
+.skeleton{background:linear-gradient(90deg,#e6dcc6 25%,#fff4dc 38%,#e6dcc6 60%);background-size:400% 100%}
+.skcard{background:#fffaf0;border:2px solid #171717;border-radius:5px;box-shadow:4px 4px 0 #171717}
+@media(max-width:580px){.hero h1{letter-spacing:.2px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand"><div class="logo">T</div>ToolShare</div><div class="navright"><button class="btn" id="adminBtn">Admin</button><button class="btn primary" id="addBtn">＋ Tambah Tools</button></div></div></header>
+<section class="hero wrap"><div class="eyebrow">✦ Direktori tools pilihan</div><h1>Semua tools hebat,<br><span class="gradient">di satu tempat.</span></h1><p>Temukan, gunakan, dan bagikan tools favoritmu. Satu direktori untuk membuat pekerjaan jadi lebih mudah.</p><div class="searchbox"><span class="searchicon">⌕</span><input id="search" placeholder="Cari tools, kategori, atau deskripsi..." autocomplete="off"></div><div class="stats"><span><b id="toolCount">0</b> tools tersedia</span><span><b id="categoryCount">0</b> kategori</span><span><b>∞</b> kemungkinan</span></div></section>
+<main class="wrap"><div class="toolbar"><h2>Jelajahi tools</h2><div class="filters" id="filters"></div></div><div class="grid" id="grid"></div></main>
+<footer>© 2026 ToolShare · Berbagi tools, berbagi produktivitas.</footer>
+<div class="modalback" id="modalBack"><div class="modal" role="dialog" aria-modal="true"><h2 id="modalTitle">Masuk Admin</h2><p class="sub" id="modalSub">Masuk untuk mengelola direktori tools.</p><div id="loginFields"><label class="field"><span>Password admin</span><input id="adminPassword" type="password" placeholder="Masukkan password"></label><p class="adminhint">Demo: password awal <b>admin123</b>. Ganti sebelum digunakan.</p></div><div id="toolFields" class="hidden">
+<label class="field"><span>Nama tools</span><input id="toolName" maxlength="55" placeholder="Contoh: Remove.bg"></label>
+<label class="field"><span>URL website</span><input id="toolUrl" placeholder="https://example.com"></label>
+<label class="field"><span>Kategori</span><select id="toolCategory"><option>AI</option><option>Design</option><option>Productivity</option><option>Developer</option><option>Marketing</option><option>Other</option></select></label>
+<label class="field"><span>Deskripsi</span><textarea id="toolDesc" maxlength="180" placeholder="Jelaskan kegunaan tools ini..."></textarea></label>
+<label class="field"><span>Ikon / emoji</span><input id="toolIcon" maxlength="4" value="🔧" placeholder="🔧"></label>
+</div><div class="modalactions"><button class="btn" id="cancelBtn">Batal</button><button class="btn primary" id="saveBtn">Masuk</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const starter=[
+ {id:1,name:"ChatGPT",url:"https://chatgpt.com",category:"AI",desc:"Asisten AI untuk menulis, brainstorming, belajar, dan menyelesaikan berbagai tugas.",icon:"🤖"},
+ {id:2,name:"Canva",url:"https://www.canva.com",category:"Design",desc:"Buat desain presentasi, poster, konten media sosial, dan kebutuhan visual.",icon:"🎨"},
+ {id:3,name:"Notion",url:"https://www.notion.so",category:"Productivity",desc:"Workspace untuk mencatat, mengatur proyek, dan mengelola pengetahuan.",icon:"📝"},
+ {id:4,name:"GitHub",url:"https://github.com",category:"Developer",desc:"Platform kolaborasi dan penyimpanan kode untuk developer.",icon:"💻"},
+ {id:5,name:"Remove.bg",url:"https://www.remove.bg",category:"Design",desc:"Hapus background foto secara otomatis dalam beberapa detik.",icon:"✂️"},
+ {id:6,name:"TinyPNG",url:"https://tinypng.com",category:"Other",desc:"Kompres ukuran gambar tanpa mengorbankan banyak kualitas.",icon:"🖼️"}
+];
+let tools=loadTools(),isAdmin=false,editingId=null,activeCategory="Semua";
+function loadTools(){try{return JSON.parse(localStorage.getItem("toolshare_tools"))||starter}catch{return starter}}
+function persist(){localStorage.setItem("toolshare_tools",JSON.stringify(tools))}
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400)}
+function safeUrl(raw){try{let u=new URL(raw);return ["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}}
+function render(){
+ const cats=["Semua",...new Set(tools.map(t=>t.category))];$("filters").innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+ $("toolCount").textContent=tools.length;$("categoryCount").textContent=new Set(tools.map(t=>t.category)).size;
+ const q=$("search").value.toLowerCase().trim();
+ const shown=tools.filter(t=>(activeCategory==="Semua"||t.category===activeCategory)&&[t.name,t.category,t.desc].join(" ").toLowerCase().includes(q));
+ $("grid").innerHTML=shown.length?shown.map((t,i)=>`<article class="card" style="animation-delay:${i*45}ms"><div class="cardtop"><div class="toolicon">${esc(t.icon||"🔧")}</div><span class="tag">${esc(t.category)}</span></div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div class="cardbottom"><span class="domain">${esc(new URL(t.url).hostname)}</span><div class="actions"><button class="iconbtn" title="Bagikan" onclick="shareTool(${t.id})">↗</button><button class="btn primary small" onclick="openTool(${t.id})">Kunjungi ↗</button>${isAdmin?`<button class="iconbtn" title="Edit" onclick="editTool(${t.id})">✎</button><button class="iconbtn" title="Hapus" onclick="deleteTool(${t.id})">×</button>`:""}</div></div></article>`).join(""):`<div class="empty"><div style="font-size:28px;margin-bottom:8px">⌕</div><b>Tools tidak ditemukan</b><div style="font-size:13px;margin-top:5px">Coba kata kunci atau kategori lain.</div></div>`;
+ $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;render()});
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openTool(id){let t=tools.find(x=>x.id===id);if(t)window.open(t.url,"_blank","noopener,noreferrer")}
+async function shareTool(id){let t=tools.find(x=>x.id===id);if(!t)return;try{if(navigator.share)await navigator.share({title:t.name,text:t.desc,url:t.url});else{await navigator.clipboard.writeText(t.url);toast("Link berhasil disalin!")} }catch(e){if(e.name!=="AbortError")toast("Tidak dapat membagikan link.")}}
+function showModal(mode){$("modalBack").classList.add("show");$("loginFields").classList.toggle("hidden",mode!=="login");$("toolFields").classList.toggle("hidden",mode!=="tool");$("modalTitle").textContent=mode==="login"?"Masuk Admin":(editingId?"Edit Tools":"Tambah Tools");$("modalSub").textContent=mode==="login"?"Masuk untuk mengelola direktori tools.":"Lengkapi informasi tools yang ingin dibagikan."; $("saveBtn").textContent=mode==="login"?"Masuk":(editingId?"Simpan perubahan":"Simpan Tools")}
+function closeModal(){$("modalBack").classList.remove("show")}
+$("adminBtn").onclick=()=>{if(isAdmin){isAdmin=false;$("adminBtn").textContent="Admin";$("addBtn").classList.add("hidden");render();toast("Berhasil keluar dari mode admin.")}else showModal("login")};
+$("addBtn").onclick=()=>{if(!isAdmin)return toast("Login admin terlebih dahulu.");editingId=null;clearForm();showModal("tool")};
+$("cancelBtn").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target===$("modalBack"))closeModal()};
+$("saveBtn").onclick=()=>{
+ if(!isAdmin){if($("adminPassword").value==="admin123"){isAdmin=true;$("adminBtn").textContent="Keluar";$("addBtn").classList.remove("hidden");closeModal();toast("Login admin berhasil.");render()}else toast("Password admin salah.");return}
+ const name=$("toolName").value.trim(),url=safeUrl($("toolUrl").value.trim()),desc=$("toolDesc").value.trim(),category=$("toolCategory").value,icon=$("toolIcon").value.trim()||"🔧";
+ if(!name||!url||!desc){toast("Lengkapi semua kolom dengan benar.");return}
+ if(editingId){tools=tools.map(t=>t.id===editingId?{...t,name,url,desc,category,icon}:t);toast("Tools berhasil diperbarui.")}
+ else{tools.unshift({id:Date.now(),name,url,desc,category,icon});toast("Tools berhasil ditambahkan.")}
+ persist();activeCategory="Semua";$("search").value="";closeModal();render();
+};
+function clearForm(){["toolName","toolUrl","toolDesc"].forEach(id=>$(id).value="");$("toolIcon").value="🔧";$("toolCategory").value="AI"}
+function editTool(id){let t=tools.find(x=>x.id===id);if(!t)return;editingId=id;$("toolName").value=t.name;$("toolUrl").value=t.url;$("toolDesc").value=t.desc;$("toolCategory").value=t.category;$("toolIcon").value=t.icon;showModal("tool")}
+function deleteTool(id){let t=tools.find(x=>x.id===id);if(!t||!confirm(`Hapus "${t.name}" dari direktori?`))return;tools=tools.filter(x=>x.id!==id);persist();render();toast("Tools berhasil dihapus.")}
+$("search").addEventListener("input",render);
+function skeleton(){ $("grid").innerHTML=Array.from({length:6},()=>`<div class="skcard"><div class="skeleton skblock"></div><div class="skeleton skline"></div><div class="skeleton skline short"></div><div class="skeleton" style="height:12px;width:90%;margin-top:26px"></div></div>`).join("");setTimeout(render,650)}
+$("addBtn").classList.add("hidden");skeleton();
+</script>
+</body></html>
